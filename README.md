@@ -4,8 +4,8 @@ A production-shaped launch bundle for **HyperLLM**, an AI development platform:
 
 | Piece | What | Where it runs |
 |---|---|---|
-| **10-section landing site** | `frontend/index.html` + `styles.css` + `app.js` | GitHub Pages (static) |
-| **10-slide pitch deck** | `frontend/deck.html` | GitHub Pages (static) |
+| **10-section landing site** | `docs/index.html` + `styles.css` + `app.js` | GitHub Pages (static) |
+| **10-slide pitch deck** | `docs/deck.html` | GitHub Pages (static) |
 | **Stripe backend** | `backend/server.js` — Checkout Session + webhook listener | Railway / Replit / Fly (needs a server) |
 
 > **Why the split?** GitHub Pages serves static files only — it cannot run a server, so it cannot host Stripe **webhooks** or create Checkout Sessions (which need your *secret* key). Those run in `backend/` on a real host. The static site calls the backend over HTTPS.
@@ -14,14 +14,14 @@ A production-shaped launch bundle for **HyperLLM**, an AI development platform:
 
 ## 1. Frontend — GitHub Pages
 
-The site is plain HTML/CSS/JS with relative paths, so it works under a subpath
-(e.g. `https://USER.github.io/hyperllm-launch/frontend/`).
+The site is plain HTML/CSS/JS with relative paths and lives in **`docs/`**, so it
+publishes at `https://USER.github.io/hyperllm-launch/`.
 
-**Deploy:** pushing to `main` triggers `.github/workflows/deploy-pages.yml`,
-which publishes the `frontend/` folder to GitHub Pages. Enable it once under
-**Settings → Pages → Source: GitHub Actions**.
+**Deploy:** GitHub Pages is configured to serve the `/docs` folder on the `main`
+branch (**Settings → Pages → Source: Deploy from a branch → main → /docs**).
+Every push to `main` republishes automatically — no build step.
 
-After the backend is live, edit **`frontend/config.js`**:
+After the backend is live, edit **`docs/config.js`**:
 
 ```js
 window.HYPERLLM_CONFIG = {
