@@ -1,0 +1,24 @@
+# Render Blueprint — deploys the HyperLLM Stripe backend.
+# In Render: New + → Blueprint → connect this repo → Apply.
+# Then set the two secret env vars (marked sync:false) in the dashboard.
+services:
+  - type: web
+    name: hyperllm-backend
+    runtime: node
+    rootDir: backend
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: STRIPE_SECRET_KEY          # sk_test_...  (set in dashboard)
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET      # whsec_...    (set after webhook is created)
+        sync: false
+      - key: STRIPE_PRICE_PRO
+        value: price_1U3ccNCw6tP0yQvDpJ2qYzIz
+      - key: STRIPE_PRICE_TEAM
+        value: price_1U3cdiCw6tP0yQvDDlGK33fg
+      - key: FRONTEND_URL
+        value: https://s99906209-blip.github.io/hyperllm-launch
