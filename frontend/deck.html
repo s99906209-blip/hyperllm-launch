@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HyperLLM — Pitch Deck</title>
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#08080c;--surface:#12121c;--line:#26263e;--text:#eaeaf4;--muted:#9a9ab4;--violet:#7c5cff;--cyan:#22d3ee;--grad:linear-gradient(120deg,#7c5cff,#22d3ee)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:#050508;color:var(--text);overflow:hidden}
+h1,h2,h3{font-family:'Space Grotesk','Inter',sans-serif;letter-spacing:-.02em;line-height:1.1}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.deck{width:100vw;height:100vh;position:relative}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;padding:8vh 10vw;opacity:0;transition:opacity .4s ease}
+.slide.active{display:flex;opacity:1}
+.slide::before{content:"";position:absolute;top:-10%;right:-5%;width:50vw;height:50vw;background:radial-gradient(closest-side,rgba(124,92,255,.18),transparent 70%);pointer-events:none}
+.kicker{font-size:.85rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);font-weight:600;margin-bottom:22px}
+.slide h1{font-size:clamp(2.4rem,6vw,5rem);font-weight:800;margin-bottom:20px}
+.slide h2{font-size:clamp(1.8rem,4vw,3.2rem);font-weight:700;margin-bottom:24px}
+.slide p.lead{font-size:clamp(1.1rem,2.2vw,1.5rem);color:var(--muted);max-width:820px;line-height:1.5}
+.brandmark{display:flex;align-items:center;gap:14px;font-family:'Space Grotesk';font-weight:700;font-size:1.6rem;margin-bottom:28px}
+.brandmark img{width:44px;height:44px}
+ul.bullets{list-style:none;display:grid;gap:16px;margin-top:14px;max-width:860px}
+ul.bullets li{position:relative;padding-left:34px;font-size:clamp(1rem,2vw,1.3rem);color:var(--text)}
+ul.bullets li::before{content:"→";position:absolute;left:0;color:var(--cyan);font-weight:700}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:20px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px}
+.tile h3{font-size:1.2rem;margin-bottom:8px}.tile p{color:var(--muted);font-size:.98rem}
+.stat{font-family:'Space Grotesk';font-size:clamp(2.4rem,5vw,3.6rem);font-weight:800}
+.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:14px}
+.statrow span{color:var(--muted);display:block;font-size:1rem;margin-top:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px}
+.card h3{font-size:1.15rem;margin-bottom:10px}.card p{color:var(--muted)}
+.ask{font-size:clamp(1.6rem,3.4vw,2.6rem);font-weight:700;margin-top:10px}
+table.model{width:100%;max-width:760px;margin-top:14px;border-collapse:collapse;font-size:1.05rem}
+table.model td{padding:14px 12px;border-bottom:1px solid var(--line);color:var(--muted)}
+table.model td:last-child{text-align:right;color:var(--text);font-weight:600}
+/* Controls */
+.hud{position:fixed;bottom:22px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:18px;z-index:20}
+.hud button{background:var(--surface);border:1px solid var(--line);color:var(--text);width:44px;height:44px;border-radius:50%;font-size:1.2rem;cursor:pointer;transition:background .15s}
+.hud button:hover{background:#1c1c2c}
+.hud .count{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.95rem;min-width:54px;text-align:center}
+.progress{position:fixed;top:0;left:0;height:3px;background:var(--grad);transition:width .3s ease;z-index:20}
+.back{position:fixed;top:20px;right:24px;z-index:20;color:var(--muted);font-size:.9rem;text-decoration:none;border:1px solid var(--line);padding:7px 14px;border-radius:10px}
+.back:hover{color:var(--text)}
+@media(max-width:700px){.cols,.statrow,.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="back" href="index.html">← Back to site</a>
+<div class="progress" id="progress"></div>
+<div class="deck" id="deck">
+
+  <!-- 1 Title -->
+  <section class="slide active">
+    <div class="brandmark"><img src="assets/logo.svg" alt="" /> HyperLLM</div>
+    <h1>The AI development platform<br /><span class="grad">that ships.</span></h1>
+    <p class="lead">Transparent reasoning, permanent memory, and multi-agent orchestration — one platform to build, ship and scale production AI apps.</p>
+  </section>
+
+  <!-- 2 Problem -->
+  <section class="slide">
+    <div class="kicker">The problem</div>
+    <h2>AI demos are easy. AI <span class="grad">products</span> are hard.</h2>
+    <ul class="bullets">
+      <li>Black-box agents you can't audit or trust in production</li>
+      <li>Context lost every session — endless re-explaining</li>
+      <li>Secrets leaking into logs and client bundles</li>
+      <li>Weeks of glue code before anything reaches customers</li>
+    </ul>
+  </section>
+
+  <!-- 3 Solution -->
+  <section class="slide">
+    <div class="kicker">The solution</div>
+    <h2>One platform. Seven pillars.</h2>
+    <p class="lead">HyperLLM makes AI apps auditable, memory-aware, and secure by default — so teams ship to production with confidence.</p>
+    <div class="cols">
+      <div class="tile"><h3>◎ Transparent reasoning</h3><p>Every step auditable &amp; exportable.</p></div>
+      <div class="tile"><h3>⧉ Permanent memory</h3><p>Remembers your whole project.</p></div>
+      <div class="tile"><h3>⚿ Self-provisioning keys</h3><p>Zero-input, never leaked.</p></div>
+    </div>
+  </section>
+
+  <!-- 4 How it works -->
+  <section class="slide">
+    <div class="kicker">How it works</div>
+    <h2>Prompt → PR → Production</h2>
+    <ul class="bullets">
+      <li><strong>Describe it</strong> — plain language; it reads your repo</li>
+      <li><strong>Watch it build</strong> — plans, codes, tests, opens a PR with full reasoning trace</li>
+      <li><strong>Ship it</strong> — preview deploy per change; merge when green; one-click rollback</li>
+    </ul>
+  </section>
+
+  <!-- 5 Product -->
+  <section class="slide">
+    <div class="kicker">Product</div>
+    <h2>Trust you can <span class="grad">see</span></h2>
+    <div class="two">
+      <div class="card"><h3>Reasoning traces</h3><p>Immutable, secret-scrubbed logs of every action, with per-step token &amp; cost accounting.</p></div>
+      <div class="card"><h3>Live multimodal</h3><p>Voice, screen-share &amp; barge-in at sub-100ms across 70+ languages.</p></div>
+    </div>
+  </section>
+
+  <!-- 6 Market -->
+  <section class="slide">
+    <div class="kicker">Market</div>
+    <h2>A category being rebuilt around AI</h2>
+    <div class="statrow">
+      <div><div class="stat grad">$30B</div><span>AI dev tools by 2030</span></div>
+      <div><div class="stat grad">27M</div><span>developers worldwide</span></div>
+      <div><div class="stat grad">78%</div><span>teams adopting AI tooling</span></div>
+    </div>
+    <p class="lead" style="margin-top:34px">We win the segment that legacy copilots can't: production-grade, auditable, enterprise-ready AI.</p>
+  </section>
+
+  <!-- 7 Traction -->
+  <section class="slide">
+    <div class="kicker">Traction</div>
+    <h2>Momentum that compounds</h2>
+    <div class="statrow">
+      <div><div class="stat grad">10×</div><span>faster prompt → PR</span></div>
+      <div><div class="stat grad">99.98%</div><span>platform uptime</span></div>
+      <div><div class="stat grad">6</div><span>design-partner teams</span></div>
+    </div>
+    <p class="lead" style="margin-top:34px">“The reasoning traces alone got us through SOC 2 weeks early.” — Head of Platform, Nebula</p>
+  </section>
+
+  <!-- 8 Business model -->
+  <section class="slide">
+    <div class="kicker">Business model</div>
+    <h2>Simple, expanding SaaS</h2>
+    <table class="model">
+      <tr><td>Starter</td><td>$0 / mo</td></tr>
+      <tr><td>Pro — individual developers</td><td>$29 / mo</td></tr>
+      <tr><td>Team — orchestration, SSO, audit</td><td>$99 / mo</td></tr>
+      <tr><td>Enterprise — VPC, SLA, compliance</td><td>Custom</td></tr>
+    </table>
+    <p class="lead" style="margin-top:24px">Land on Pro, expand to Team &amp; Enterprise as usage grows.</p>
+  </section>
+
+  <!-- 9 Why now / moat -->
+  <section class="slide">
+    <div class="kicker">Why now</div>
+    <h2>The timing &amp; the moat</h2>
+    <div class="two">
+      <div class="card"><h3>Why now</h3><p>Frontier models are finally capable enough for autonomous shipping — but the trust &amp; infra layer is missing.</p></div>
+      <div class="card"><h3>Our moat</h3><p>Reasoning &amp; memory data flywheel, deep credential security, and enterprise compliance as a first-class feature.</p></div>
+    </div>
+  </section>
+
+  <!-- 10 Ask -->
+  <section class="slide">
+    <div class="kicker">The ask</div>
+    <h2>Join us in building the <span class="grad">trust layer</span> for AI.</h2>
+    <p class="ask">Raising a <span class="grad">$4M seed</span> to scale the platform &amp; go-to-market.</p>
+    <p class="lead" style="margin-top:26px">hello@hyperllm.dev · hyperllm.dev</p>
+  </section>
+
+</div>
+
+<div class="hud">
+  <button id="prev" aria-label="Previous slide">‹</button>
+  <span class="count" id="count">1 / 10</span>
+  <button id="next" aria-label="Next slide">›</button>
+</div>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var i=0, n=slides.length;
+  var countEl=document.getElementById('count'), prog=document.getElementById('progress');
+  function show(k){
+    i=Math.max(0,Math.min(n-1,k));
+    slides.forEach(function(s,idx){s.classList.toggle('active',idx===i);});
+    countEl.textContent=(i+1)+' / '+n;
+    prog.style.width=((i+1)/n*100)+'%';
+  }
+  document.getElementById('next').onclick=function(){show(i+1);};
+  document.getElementById('prev').onclick=function(){show(i-1);};
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' ')show(i+1);
+    if(e.key==='ArrowLeft'||e.key==='PageUp')show(i-1);
+    if(e.key==='Home')show(0); if(e.key==='End')show(n-1);
+  });
+  // Swipe on touch
+  var x0=null;
+  document.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;});
+  document.addEventListener('touchend',function(e){
+    if(x0===null)return; var dx=e.changedTouches[0].clientX-x0;
+    if(Math.abs(dx)>50)show(i+(dx<0?1:-1)); x0=null;
+  });
+  show(0);
+})();
+</script>
+</body>
+</html>

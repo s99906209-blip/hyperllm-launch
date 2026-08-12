@@ -1,0 +1,19 @@
+{
+  "name": "hyperllm-stripe-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Stripe Checkout + webhook listener for the HyperLLM landing page",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "stripe": "^17.7.0"
+  }
+}

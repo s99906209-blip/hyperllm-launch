@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="HyperLLM">
+  <defs>
+    <linearGradient id="hl" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7c5cff"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="30" height="30" rx="8" fill="url(#hl)"/>
+  <path d="M10 9v14M10 16h6M16 9v14" fill="none" stroke="#0a0a12" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="22" cy="11" r="2.1" fill="#0a0a12"/>
+  <path d="M22 13.2v9.8" fill="none" stroke="#0a0a12" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

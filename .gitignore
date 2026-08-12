@@ -1,0 +1,14 @@
+# Secrets — never commit
+.env
+.env.local
+*.local
+
+# Dependencies / build
+node_modules/
+dist/
+.turbo/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log

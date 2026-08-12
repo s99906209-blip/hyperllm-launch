@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HyperLLM — Build, ship & scale AI apps on one platform</title>
+<meta name="description" content="HyperLLM is the AI development platform with transparent reasoning, permanent memory, and multi-agent orchestration built in. Ship production AI apps in days, not months." />
+<meta property="og:title" content="HyperLLM — The AI development platform that ships" />
+<meta property="og:description" content="Transparent reasoning, permanent memory, and multi-agent orchestration. One platform to build, ship and scale AI apps." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ── Nav ─────────────────────────────────────────────────────────── -->
+<header class="nav" id="top">
+  <div class="container nav__inner">
+    <a class="brand" href="#top" aria-label="HyperLLM home">
+      <img src="assets/logo.svg" alt="" width="28" height="28" />
+      <span>HyperLLM</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="deck.html">Pitch deck</a>
+    </nav>
+    <div class="nav__cta">
+      <a href="#pricing" class="btn btn--ghost">Sign in</a>
+      <a href="#pricing" class="btn btn--primary">Start free</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- 1 ── Hero ─────────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="container hero__inner">
+    <span class="pill">✦ Now with multi-agent orchestration</span>
+    <h1 class="hero__title">The AI development platform<br /><span class="grad">that actually ships.</span></h1>
+    <p class="hero__sub">Transparent reasoning, permanent memory, and self-provisioning credentials — built in. Go from prompt to production AI app in days, not months.</p>
+    <div class="hero__actions">
+      <a href="#pricing" class="btn btn--primary btn--lg">Start building free</a>
+      <a href="deck.html" class="btn btn--ghost btn--lg">View the deck →</a>
+    </div>
+    <p class="hero__note">No credit card required · Free tier forever · SOC 2-ready</p>
+    <div class="hero__frame" role="img" aria-label="Product preview">
+      <div class="hero__frame-bar"><span></span><span></span><span></span></div>
+      <pre class="hero__code"><code><span class="c-key">import</span> { Agent } <span class="c-key">from</span> <span class="c-str">'@hyperllm/sdk'</span>
+
+<span class="c-key">const</span> agent = <span class="c-key">new</span> <span class="c-fn">Agent</span>({
+  reasoning: <span class="c-str">'transparent'</span>,   <span class="c-com">// every step is auditable</span>
+  memory:    <span class="c-str">'permanent'</span>,      <span class="c-com">// remembers your whole project</span>
+  tools:     [<span class="c-str">'code'</span>, <span class="c-str">'browse'</span>, <span class="c-str">'deploy'</span>],
+})
+
+<span class="c-key">await</span> agent.<span class="c-fn">run</span>(<span class="c-str">'Ship the checkout flow with Stripe'</span>)
+<span class="c-com">// → PR opened · tests green · preview deployed</span></code></pre>
+    </div>
+  </div>
+</section>
+
+<!-- 2 ── Logos / social proof ─────────────────────────────────────── -->
+<section class="logos">
+  <div class="container">
+    <p class="logos__label">Trusted by engineering teams shipping with AI</p>
+    <div class="logos__row">
+      <span>NEBULA</span><span>Quantly</span><span>FORGEworks</span><span>Datastack</span><span>R8 Labs</span><span>Meridian</span>
+    </div>
+  </div>
+</section>
+
+<!-- 3 ── Features ─────────────────────────────────────────────────── -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="section__head">
+      <span class="eyebrow">Platform</span>
+      <h2>Everything you need to build serious AI apps</h2>
+      <p>Seven pillars that turn a demo into a product your customers can trust.</p>
+    </div>
+    <div class="grid grid--3">
+      <article class="card">
+        <div class="card__icon">◎</div>
+        <h3>Transparent reasoning</h3>
+        <p>Every decision the agent makes is traceable and auditable — exportable to your SIEM for compliance.</p>
+      </article>
+      <article class="card">
+        <div class="card__icon">⧉</div>
+        <h3>Permanent memory</h3>
+        <p>Agents remember your codebase, decisions, and preferences across sessions. No re-explaining context.</p>
+      </article>
+      <article class="card">
+        <div class="card__icon">⚿</div>
+        <h3>Self-provisioning credentials</h3>
+        <p>Zero-input secrets. Keys are provisioned, scrubbed from logs, and never exposed to the client.</p>
+      </article>
+      <article class="card">
+        <div class="card__icon">⌘</div>
+        <h3>Multi-agent orchestration</h3>
+        <p>Spin up specialist agents that plan, build, review, and ship in parallel — coordinated automatically.</p>
+      </article>
+      <article class="card">
+        <div class="card__icon">◭</div>
+        <h3>Live multimodal interface</h3>
+        <p>Voice, screen-share, and barge-in at sub-100ms latency across 70+ languages.</p>
+      </article>
+      <article class="card">
+        <div class="card__icon">⟐</div>
+        <h3>Bias-resistant research</h3>
+        <p>Parallel research agents cross-check sources and score consensus, filtering SEO noise.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 4 ── How it works ─────────────────────────────────────────────── -->
+<section class="section section--alt" id="how">
+  <div class="container">
+    <div class="section__head">
+      <span class="eyebrow">Workflow</span>
+      <h2>From idea to production in three steps</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="step__num">01</span>
+        <h3>Describe it</h3>
+        <p>Tell HyperLLM what you want in plain language. It reads your repo and asks only what it truly needs.</p>
+      </div>
+      <div class="step">
+        <span class="step__num">02</span>
+        <h3>Watch it build</h3>
+        <p>Agents plan, write code, run tests, and open a PR — with the full reasoning trace visible the whole time.</p>
+      </div>
+      <div class="step">
+        <span class="step__num">03</span>
+        <h3>Ship it</h3>
+        <p>Preview deploys on every change. Merge when green. Roll back in one click if anything drifts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 ── Product showcase ─────────────────────────────────────────── -->
+<section class="section" id="showcase">
+  <div class="container split">
+    <div class="split__text">
+      <span class="eyebrow">Built for trust</span>
+      <h2>See exactly why the AI did what it did</h2>
+      <p>Most AI tools are a black box. HyperLLM shows the full chain of reasoning for every action, stores it immutably, and lets you export it for audits — so you can ship AI in regulated environments with confidence.</p>
+      <ul class="checks">
+        <li>Immutable reasoning logs, scrubbed of secrets</li>
+        <li>Per-action token &amp; cost accounting</li>
+        <li>One-click export to CSV / SIEM</li>
+      </ul>
+      <a href="#pricing" class="btn btn--primary">Start your first build</a>
+    </div>
+    <div class="split__media">
+      <div class="trace">
+        <div class="trace__row"><span class="dot dot--ok"></span> Planned checkout flow <em>· 1.2s</em></div>
+        <div class="trace__row"><span class="dot dot--ok"></span> Wrote <code>route.ts</code> + tests <em>· 3.8s</em></div>
+        <div class="trace__row"><span class="dot dot--ok"></span> Ran suite — 42 passing <em>· 6.1s</em></div>
+        <div class="trace__row"><span class="dot dot--run"></span> Deploying preview… <em>· live</em></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 ── Metrics ──────────────────────────────────────────────────── -->
+<section class="metrics">
+  <div class="container metrics__grid">
+    <div><strong>10×</strong><span>faster from prompt to PR</span></div>
+    <div><strong>99.98%</strong><span>platform uptime</span></div>
+    <div><strong>&lt;100ms</strong><span>live voice latency</span></div>
+    <div><strong>70+</strong><span>languages supported</span></div>
+  </div>
+</section>
+
+<!-- 7 ── Testimonials ─────────────────────────────────────────────── -->
+<section class="section section--alt" id="testimonials">
+  <div class="container">
+    <div class="section__head">
+      <span class="eyebrow">Loved by builders</span>
+      <h2>Teams ship more with HyperLLM</h2>
+    </div>
+    <div class="grid grid--3">
+      <blockquote class="quote">
+        <p>“We replaced three internal tools. The reasoning traces alone got us through our SOC 2 audit weeks early.”</p>
+        <footer><strong>Priya N.</strong><span>Head of Platform, Nebula</span></footer>
+      </blockquote>
+      <blockquote class="quote">
+        <p>“It remembers our conventions. New features feel like they were written by our best engineer.”</p>
+        <footer><strong>Marco D.</strong><span>CTO, FORGEworks</span></footer>
+      </blockquote>
+      <blockquote class="quote">
+        <p>“From ‘can you build this?’ to a deployed preview in an afternoon. Our velocity doubled.”</p>
+        <footer><strong>Sana K.</strong><span>Founder, R8 Labs</span></footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- 8 ── Pricing ──────────────────────────────────────────────────── -->
+<section class="section" id="pricing">
+  <div class="container">
+    <div class="section__head">
+      <span class="eyebrow">Pricing</span>
+      <h2>Start free. Scale when you ship.</h2>
+      <p>Test-mode checkout is wired end-to-end. Use Stripe test card <code>4242 4242 4242 4242</code>.</p>
+    </div>
+    <div class="grid grid--4 pricing">
+      <article class="plan">
+        <h3 class="plan__name">Starter</h3>
+        <p class="plan__price"><strong>$0</strong><span>/mo</span></p>
+        <p class="plan__desc">For side projects and evaluation.</p>
+        <ul class="checks">
+          <li>1 workspace</li>
+          <li>Community support</li>
+          <li>Transparent reasoning</li>
+        </ul>
+        <a href="#" class="btn btn--ghost btn--block">Get started</a>
+      </article>
+
+      <article class="plan plan--featured">
+        <span class="plan__badge">Most popular</span>
+        <h3 class="plan__name">Pro</h3>
+        <p class="plan__price"><strong>$29</strong><span>/mo</span></p>
+        <p class="plan__desc">For individual developers going to production.</p>
+        <ul class="checks">
+          <li>Unlimited workspaces</li>
+          <li>Permanent memory</li>
+          <li>Priority builds &amp; support</li>
+        </ul>
+        <button class="btn btn--primary btn--block" data-checkout="pro" data-plan="Pro">Subscribe</button>
+      </article>
+
+      <article class="plan">
+        <span class="plan__badge plan__badge--muted">Best value</span>
+        <h3 class="plan__name">Team</h3>
+        <p class="plan__price"><strong>$99</strong><span>/mo</span></p>
+        <p class="plan__desc">For teams shipping together.</p>
+        <ul class="checks">
+          <li>Everything in Pro</li>
+          <li>Multi-agent orchestration</li>
+          <li>SSO &amp; audit export</li>
+        </ul>
+        <button class="btn btn--primary btn--block" data-checkout="team" data-plan="Team">Subscribe</button>
+      </article>
+
+      <article class="plan">
+        <h3 class="plan__name">Enterprise</h3>
+        <p class="plan__price"><strong>Custom</strong></p>
+        <p class="plan__desc">For regulated &amp; large-scale deployments.</p>
+        <ul class="checks">
+          <li>On-prem / VPC</li>
+          <li>Dedicated SLA</li>
+          <li>Compliance &amp; SIEM</li>
+        </ul>
+        <a href="#faq" class="btn btn--ghost btn--block">Contact sales</a>
+      </article>
+    </div>
+    <p id="checkout-status" class="checkout-status" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<!-- 9 ── FAQ ──────────────────────────────────────────────────────── -->
+<section class="section section--alt" id="faq">
+  <div class="container">
+    <div class="section__head">
+      <span class="eyebrow">FAQ</span>
+      <h2>Questions, answered</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Is checkout really working?</summary><p>Yes — the Subscribe buttons call a real Stripe Checkout Session created by the backend. It runs in <strong>test mode</strong>, so use card <code>4242 4242 4242 4242</code> with any future expiry and CVC.</p></details>
+      <details><summary>Where do webhooks run?</summary><p>GitHub Pages is static, so the Stripe webhook listener runs on a separate backend service (Railway / Replit / Fly). It verifies the Stripe signature and handles <code>checkout.session.completed</code> and subscription events.</p></details>
+      <details><summary>Do you store my code?</summary><p>Your code stays in your repos. HyperLLM stores reasoning traces and memory, both scrubbed of credentials, in your own workspace.</p></details>
+      <details><summary>Can I self-host?</summary><p>Enterprise plans support VPC and on-prem deployment with a dedicated SLA.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 10 ── CTA / Footer ────────────────────────────────────────────── -->
+<section class="cta">
+  <div class="container cta__inner">
+    <h2>Ship your first AI feature this week.</h2>
+    <p>Free forever to start. No credit card required.</p>
+    <a href="#pricing" class="btn btn--primary btn--lg">Start building free</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="24" height="24" /><span>HyperLLM</span></a>
+      <p>The AI development platform that ships.</p>
+    </div>
+    <div class="footer__cols">
+      <div><h4>Product</h4><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="deck.html">Pitch deck</a></div>
+      <div><h4>Company</h4><a href="#testimonials">Customers</a><a href="#faq">FAQ</a><a href="#">Careers</a></div>
+      <div><h4>Legal</h4><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Security</a></div>
+    </div>
+  </div>
+  <div class="container footer__base"><span>© <span id="year"></span> HyperLLM, Inc.</span><span>Built with transparent reasoning.</span></div>
+</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
